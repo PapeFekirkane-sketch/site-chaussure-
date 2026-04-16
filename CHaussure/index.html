@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ERNA — Luxury Footwear & Premium Style</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --dark: #0f0a1e;
+            /* Deep Dark Purple */
+            --purple: #1a142e;
+            /* Dark Purple for cards */
+            --accent: #ff7eb9;
+            /* Pink Accent */
+            --pink-tr: #ff7eb922;
+            /* Transparent Pink */
+            --pink-soft: #ffedf5;
+            /* Soft Pink for slider backgrounds */
+            --white: #ffffff;
+            --gray: #a0aec0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 126, 185, 0.15);
+            --radius-lg: 32px;
+            --radius-md: 16px;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-title: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        /* HEADER */
+        .topbar {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 5%;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            border-bottom: 1px solid var(--glass);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 10, 30, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 20px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-center a {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-center a:hover,
+        .nav-center a.active {
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icon {
+            font-size: 18px;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: var(--dark);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* HERO SLIDER */
+        .hero-slider {
+            height: 100vh;
+            background: var(--pink-soft);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            transition: background 0.4s ease;
+            margin-top: -80px;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            padding: 0 5%;
+            width: 50%;
+            z-index: 10;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .hero-tag {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-title);
+            font-size: clamp(40px, 6vw, 80px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        .btn-main {
+            background: var(--dark);
+            color: var(--white);
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            background: var(--accent);
+        }
+
+        .hero-img-wrap {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-shoe {
+            width: 80%;
+            max-width: 600px;
+            filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.2));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-10deg);
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(-5deg);
+            }
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* REASSURANCE */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .value-card {
+            padding: 40px;
+            background: var(--purple);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .value-card i {
+            font-size: 45px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .value-card h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .value-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* PRODUCTS */
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .prod-card {
+            background: var(--purple);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            border: 1px solid var(--border);
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .prod-card:hover {
+            border-color: var(--accent);
+        }
+
+        .prod-img-wrap {
+            height: 240px;
+            background: var(--dark);
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .prod-img-wrap img {
+            width: 85%;
+            transition: 0.5s;
+        }
+
+        .prod-card:hover .prod-img-wrap img {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .prod-actions {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .prod-card:hover .prod-actions {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .act-btn {
+            background: var(--white);
+            color: var(--dark);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .act-btn:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .prod-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .prod-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .old-price {
+            font-size: 14px;
+            text-decoration: line-through;
+            color: var(--gray);
+            margin-left: 10px;
+        }
+
+        /* TESTIMONIALS */
+        .review-card {
+            background: var(--glass);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .stars {
+            color: #ffca28;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .auth-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .auth-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent), var(--purple));
+        }
+
+        /* WHATSAPP FLOAT */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #05030a;
+            padding: 100px 5% 40px;
+            border-top: 1px solid var(--glass);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-title);
+            font-size: 35px;
+            margin-bottom: 25px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 30px;
+            font-size: 18px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links li {
+            margin-bottom: 18px;
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        /* CART MODAL */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            display: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -100%;
+            top: 0;
+            height: 100vh;
+            width: 450px;
+            background: var(--purple);
+            z-index: 3001;
+            padding: 50px;
+            transition: 0.5s;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border);
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-slider {
+                flex-direction: column;
+                height: auto;
+                padding-bottom: 60px;
+                text-align: center;
+            }
+
+            .hero-content,
+            .hero-img-wrap {
+                width: 100%;
+                position: relative;
+                top: 0;
+                transform: none;
+            }
+
+            .hero-img-wrap {
+                height: 350px;
+                margin-top: 40px;
+            }
+
+            .prod-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        <div>✉ hello@erna.com · 📞 +221 33 800 00 00</div>
+        <div>Dakar, Plateau City · 🇸🇳 Senegal</div>
+    </div>
+
+    <header>
+        <div class="logo" onclick="showPage('home')" style="cursor:pointer">ER<span>NA</span></div>
+        <nav class="nav-center">
+            <a href="javascript:void(0)" class="nav-link active" onclick="showPage('home', this)">Home</a>
+            <a href="javascript:void(0)" class="nav-link" onclick="showPage('shop', this)">Boutique</a>
+            <a href="javascript:void(0)" class="nav-link" onclick="showPage('about', this)">À Propos</a>
+            <a href="javascript:void(0)" class="nav-link"
+                onclick="window.scrollTo(0, document.body.scrollHeight)">Contact</a>
+        </nav>
+        <div class="nav-right">
+            <button class="nav-icon">👤</button>
+            <button class="nav-icon" onclick="toggleCart()">🛒<span class="badge" id="cart-count">0</span></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- PAGE ACCUEIL -->
+        <div id="home-page" class="page active">
+            <!-- HERO -->
+            <section class="hero-slider" id="hero">
+                <div class="hero-content">
+                    <span class="hero-tag" id="hero-tag">Premium Collection 2026</span>
+                    <h1 id="hero-title">Nike Air Running Spikes</h1>
+                    <button class="btn-main" onclick="showPage('shop')">Explorer la Boutique →</button>
+                </div>
+                <div class="hero-img-wrap">
+                    <img id="hero-img" class="hero-shoe"
+                        src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80" alt="Nike" />
+                </div>
+            </section>
+
+            <!-- VALEURS -->
+            <section class="section">
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i>🛡️</i>
+                        <h3>Authenticité Garantie</h3>
+                        <p>Chaque paire est soigneusement vérifiée pour vous garantir du 100% original.</p>
+                    </div>
+                    <div class="value-card">
+                        <i>⚡</i>
+                        <h3>Livraison Express</h3>
+                        <p>Recevez votre commande en moins de 48h à Dakar et partout au Sénégal.</p>
+                    </div>
+                    <div class="value-card">
+                        <i>🔄</i>
+                        <h3>Retours Sous 7 Jours</h3>
+                        <p>Pas la bonne taille ? Un souci ? Échangez vos articles gratuitement sous une semaine.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BEST SELLERS -->
+            <section class="section">
+                <div class="sec-header" style="text-align:center; margin-bottom:50px;">
+                    <h2 style="font-size:35px;">Nos Indispensables</h2>
+                    <p style="color:var(--gray)">Les paires les plus convoitées en ce moment.</p>
+                </div>
+                <div class="prod-grid" id="home-grid"></div>
+            </section>
+        </div>
+
+        <!-- PAGE BOUTIQUE -->
+        <div id="shop-page" class="page">
+            <section class="section">
+                <div class="sec-header" style="text-align:center; margin-bottom:60px;">
+                    <h2 style="font-size:40px;">Boutique Complète</h2>
+                    <p style="color:var(--gray)">Parcourez notre catalogue exclusif de sneakers de luxe.</p>
+                </div>
+                <div class="prod-grid" id="shop-grid"></div>
+            </section>
+        </div>
+
+        <!-- PAGE A PROPOS -->
+        <div id="about-page" class="page">
+            <section class="section">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:60px; align-items:center;">
+                    <div>
+                        <h2 style="font-size:45px; margin-bottom:30px; font-family:var(--font-title);">L'histoire d'ERNA
+                        </h2>
+                        <p style="color:var(--gray); margin-bottom:20px; font-size:18px;">ERNA est née d'une vision
+                            simple : apporter le meilleur du footwear international directement à Dakar avec un service
+                            irrprochable.</p>
+                        <p style="color:var(--gray); margin-bottom:30px;">Nous sélectionnons chaque modèle pour son
+                            design, son confort et sa rareté sur le marché. Notre boutique n'est pas qu'un magasin,
+                            c'est un lieu pour les passionnés.</p>
+                        <ul style="color:var(--white); font-weight:600;">
+                            <li style="margin-bottom:15px;">✓ +500 clients satisfaits</li>
+                            <li style="margin-bottom:15px;">✓ Partenaire officiel des grandes marques</li>
+                            <li>✓ Leader du luxe footwear au Sénégal</li>
+                        </ul>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1556906781-9a412961a28c?w=800&q=80"
+                        style="width:100%; border-radius:var(--radius-lg);" />
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="sec-header" style="text-align:center; margin-bottom:50px;">
+                    <h2>Avis de nos Membres</h2>
+                </div>
+                <div class="prod-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"Le service client est au top. J'ai eu un doute sur la taille et on m'a répondu
+                            instantanément sur WhatsApp. Les chaussures sont parfaites !"</p>
+                        <div class="auth-info">
+                            <div class="auth-img"></div>
+                            <div>
+                                <strong>Awa Diop</strong>
+                                <small style="display:block; color:var(--gray)">Dakar, Almadies</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"Enfin une boutique sérieuse au Sénégal pour les vraies sneakers. Livraison rapide et produit
+                            emballé avec soin. Je recommande à 100%."</p>
+                        <div class="auth-info">
+                            <div class="auth-img"></div>
+                            <div>
+                                <strong>Ibrahima Sarr</strong>
+                                <small style="display:block; color:var(--gray)">Saint-Louis, Sénégal</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">ER<span>NA</span></div>
+                <p style="color:var(--gray); margin-bottom:25px;">La destination numéro 1 pour les sneakers de
+                    collection et le lifestyle premium à Dakar.</p>
+                <div style="display:flex; gap:20px; font-size:20px;">
+                    <a href="#">FaceBook</a> <a href="#">Instagram</a> <a href="#">Twitter/X</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contactez-nous</a></li>
+                    <li><a href="#">Guide des tailles</a></li>
+                    <li><a href="#">Suivi de commande</a></li>
+                    <li><a href="#">Questions fréquentes</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Légal</h4>
+                <ul>
+                    <li><a href="#">Mentions Légales</a></li>
+                    <li><a href="#">Conditions de vente</a></li>
+                    <li><a href="#">Confidentialité</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="color:var(--gray); margin-bottom:20px;">Recevez nos alertes pour les prochains drops
+                    exclusifs.</p>
+                <form onsubmit="event.preventDefault(); alert('Merci pour votre inscription !')">
+                    <input type="email" placeholder="Votre email"
+                        style="width:100%; padding:15px; background:rgba(255,255,255,0.05); border:1px solid var(--border); border-radius:10px; color:white; margin-bottom:15px;"
+                        required />
+                    <button class="btn-main" style="width:100%; justify-content:center;">S'abonner</button>
+                </form>
+            </div>
+        </div>
+        <div
+            style="text-align:center; padding-top:40px; border-top:1px solid var(--glass); color:var(--gray); font-size:13px;">
+            © 2026 ERNA Footwear Dakar · Créé pour l'excellence.
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/221770000000" class="wa-float" target="_blank">
+        <i>💬</i>
+    </a>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cart-ov" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <h2 style="margin-bottom:40px; border-bottom:1px solid var(--glass); padding-bottom:20px;">Votre Sélection</h2>
+        <div id="cart-items"
+            style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:20px; align-items:center; justify-content:center; color:var(--gray);">
+            <div style="font-size:60px;">🛒</div>
+            <p>Votre panier est vide pour le moment.</p>
+        </div>
+        <div style="padding-top:30px; border-top:1px solid var(--glass);">
+            <button class="btn-main" style="width:100%; justify-content:center; margin-bottom:15px;"
+                onclick="alert('Redirection vers WhatsApp pour finaliser...')">Commander sur WhatsApp</button>
+            <button onclick="toggleCart()" style="width:100%; color:var(--gray); font-size:14px;">Continuer la
+                visite</button>
+        </div>
+    </div>
+
+    <script>
+        const SHOES = [
+            { id: 1, brand: 'Nike', name: 'Nike Air Max 270 React', price: 75000, oldPrice: 95000, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80' },
+            { id: 2, brand: 'Adidas', name: 'Adidas Ultraboost 22', price: 95000, oldPrice: null, img: 'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=400&q=80' },
+            { id: 3, brand: 'Nike', name: 'Nike Air Jordan 1 Retro', price: 145000, oldPrice: 160000, img: 'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?w=400&q=80' },
+            { id: 4, brand: 'Nike', name: 'Nike Dunk Low Black', price: 85000, oldPrice: 105000, img: 'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80' },
+            { id: 5, brand: 'Adidas', name: 'Adidas Yeezy Boost 350', price: 210000, oldPrice: 250000, img: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80' },
+            { id: 6, brand: 'Puma', name: 'Puma RS-X Limited Edition', price: 65000, oldPrice: null, img: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80' }
+        ];
+
+        const SLIDES = [
+            { tag: 'Collection Été 2026', title: 'Nike Air Max Exclusives', img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80', bg: '#ffedf5' },
+            { tag: 'Le Style Intemporel', title: 'Adidas Classics Series', img: 'https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=800&q=80', bg: '#ecfdf5' }
+        ];
+
+        let currentSlide = 0;
+        function updateSlider() {
+            const hero = document.getElementById('hero');
+            const tag = document.getElementById('hero-tag');
+            const title = document.getElementById('hero-title');
+            const img = document.getElementById('hero-img');
+
+            hero.style.opacity = 0;
+            hero.style.transition = 'opacity 0.4s ease';
+
+            setTimeout(() => {
+                const s = SLIDES[currentSlide];
+                hero.style.background = s.bg;
+                tag.textContent = s.tag;
+                title.textContent = s.title;
+                img.src = s.img;
+                hero.style.opacity = 1;
+                currentSlide = (currentSlide + 1) % SLIDES.length;
+            }, 400);
+        }
+        setInterval(updateSlider, 6000);
+
+        function showPage(pageId, navEl) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId + '-page');
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            if (navEl) navEl.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderProducts() {
+            const homeGrid = document.getElementById('home-grid');
+            const shopGrid = document.getElementById('shop-grid');
+
+            const html = SHOES.map(p => `
+                <div class="prod-card">
+                    <div class="prod-actions">
+                        <button class="act-btn">♡</button>
+                        <button class="act-btn" onclick="addToCart()">🛒</button>
+                    </div>
+                    <div class="prod-img-wrap">
+                        <img src="${p.img}" alt="${p.name}" />
+                    </div>
+                    <div class="prod-info">
+                        <h3>${p.name}</h3>
+                        <div>
+                            <span class="prod-price">${p.price.toLocaleString()} FCFA</span>
+                            ${p.oldPrice ? `<span class="old-price">${p.oldPrice.toLocaleString()} FCFA</span>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            if (homeGrid) homeGrid.innerHTML = html;
+            if (shopGrid) shopGrid.innerHTML = html;
+        }
+
+        let cartCount = 0;
+        function addToCart() {
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+            alert('Produit ajouté à votre sélection !');
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-ov');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Init
+        renderProducts();
+    </script>
+</body>
+
+</html>
